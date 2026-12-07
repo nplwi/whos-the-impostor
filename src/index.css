@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-paper: #F6F1E7;
+  --color-paper-light: #FCF9F3;
+  --color-manila: #EFE6D5;
+  --color-ink: #1C1917;
+  --color-ink-muted: #57534E;
+  --color-stamp: #DC2626;
+  --color-archive: #EAB308;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F6F1E7;
+    color: #1C1917;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    background-image: radial-gradient(#1C1917 0.75px, transparent 0.75px);
+    background-size: 18px 18px;
+    background-position: 0 0;
+    background-color: #F6F1E7;
+    /* Soften dot grid so paper stays warm and legible */
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(246, 241, 231, 0.88);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+  }
+}
+
+.card-tactile {
+  background-color: #FCF9F3;
+  border: 2px solid #1C1917;
+  box-shadow: 4px 4px 0 #1C1917;
+}
+
+.card-manila {
+  background-color: #EFE6D5;
+  border: 2px solid #1C1917;
+  box-shadow: 4px 4px 0 #1C1917;
+}
+
+.btn-tactile {
+  border: 2px solid #1C1917;
+  box-shadow: 3px 3px 0 #1C1917;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1C1917;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1C1917;
+}
+
+.btn-tactile:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 #1C1917;
+}
+
+.input-tactile {
+  background-color: #FCF9F3;
+  border: 2px solid #1C1917;
+  box-shadow: 2px 2px 0 #1C1917;
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+
+.input-tactile:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 #1C1917;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-stamp {
+  animation: stampSlam 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-select-touch {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
